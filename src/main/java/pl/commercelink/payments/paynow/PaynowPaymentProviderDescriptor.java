@@ -2,7 +2,6 @@ package pl.commercelink.payments.paynow;
 
 import pl.commercelink.payments.api.PaymentProvider;
 import pl.commercelink.payments.api.PaymentProviderDescriptor;
-import pl.commercelink.payments.api.PaymentSource;
 import pl.commercelink.provider.api.EventBinding;
 import pl.commercelink.provider.api.EventBinding.WebhookBinding;
 import pl.commercelink.provider.api.ProviderField;
@@ -23,11 +22,6 @@ public class PaynowPaymentProviderDescriptor implements PaymentProviderDescripto
     @Override
     public String displayName() {
         return "PayNow";
-    }
-
-    @Override
-    public PaymentSource paymentSource() {
-        return PaymentSource.OnlinePayment;
     }
 
     @Override
