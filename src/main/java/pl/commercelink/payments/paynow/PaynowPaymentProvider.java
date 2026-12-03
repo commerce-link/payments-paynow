@@ -3,6 +3,7 @@ package pl.commercelink.payments.paynow;
 import pl.commercelink.payments.api.PaymentLink;
 import pl.commercelink.payments.api.PaymentProvider;
 import pl.commercelink.payments.api.PaymentRequest;
+import pl.commercelink.payments.api.PaymentSource;
 
 import java.util.Map;
 
@@ -43,7 +44,7 @@ class PaynowPaymentProvider implements PaymentProvider {
                 throw new RuntimeException("Unexpected payment status: " + response.getStatus());
             }
 
-            return new PaymentLink(response.getRedirectUrl(), "GET", null);
+            return new PaymentLink(response.getRedirectUrl(), "GET", null, PaymentSource.OnlinePayment);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
