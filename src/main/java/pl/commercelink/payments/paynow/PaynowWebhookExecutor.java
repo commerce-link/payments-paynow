@@ -1,7 +1,6 @@
 package pl.commercelink.payments.paynow;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import pl.commercelink.payments.api.PaymentSource;
 import pl.commercelink.payments.api.PaymentWebhookResult;
 import pl.commercelink.provider.api.WebhookContext;
 import pl.commercelink.provider.api.WebhookExecutor;
@@ -29,8 +28,7 @@ class PaynowWebhookExecutor implements WebhookExecutor<PaymentWebhookResult> {
             PaynowSignature.verify(secrets, payload, ctx.header("Signature"));
 
             return WebhookOutcome.of(
-                    new PaymentWebhookResult(parsed.getExternalId(), parsed.getPaymentId(), 0, true,
-                            PaymentSource.OnlinePayment),
+                    new PaymentWebhookResult(parsed.getExternalId(), parsed.getPaymentId(), 0, true),
                     STATUS_OK);
         } catch (Exception e) {
             throw new RuntimeException("Error processing webhook: " + e.getMessage(), e);
